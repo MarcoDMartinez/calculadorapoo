@@ -2,52 +2,57 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        double numero1;
-        double numero2;
+
         int opcion;
+        double descuento1;
+        double descuento2;
+
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Digite el primer numero: ");
-        numero1 = sc.nextDouble();
-        System.out.println("Digite el segundo numero: ");
-        numero2 = sc.nextDouble();
-        System.out.println("Escoja que desea realizar: ");
-        System.out.println(" ");
-        System.out.println("1. Suma");
-        System.out.println("2. Resta");
-        System.out.println("3. Dividir");
-        System.out.println("4. Multiplicar");
+        do {
+            System.out.println(" ");
+            System.out.println("1. Info");
+            System.out.println("2. Hacer Descuento");
+            System.out.println("3. Calcular Valor del Stock");
+            System.out.println("4. Mostrar Disponibilidad");
+            System.out.println("5. Salir");
 
-        Operaciones op = new Operaciones();
-
-        op.numero1 = numero1;
-
-        op.numero2 = numero2;
+            Producto p1 = new Producto("Vaso de Plástico", 2.99, 5);
+            Producto p2 = new Producto("Plato de Unicel", 5.99, 20);
 
 
-        opcion = sc.nextInt();
+            opcion = sc.nextInt();
 
-        switch (opcion){
-            case 1:
+            switch (opcion) {
+                case 1:
 
-                op.sumar();
+                    p1.mostrarInfo();
+                    p2.mostrarInfo();
 
-                System.out.println("Resultado "+ op.resultado);
-
-                break;
-                case 2:
-                    op.restar();
-                    System.out.println("Resultado "+ op.resultado);
                     break;
-                    case 3:
-                        op.dividir();
-                        System.out.println("Resultado "+ op.resultado);
-                        break;
-                        case 4:
-                            op.multiplicar();
-                            System.out.println("Resultado "+ op.resultado);
-                            break;
-        }
+                case 2:
+                    System.out.println("Ingresa el valor del descuento para: " + p1.nombre);
+                    descuento1 = sc.nextInt();
+                    System.out.println("Ingresa el valor del descuento para: " + p2.nombre);
+                    descuento2 = sc.nextInt();
 
+                    p1.descuento(descuento1);
+                    p2.descuento(descuento2);
+
+                    break;
+                case 3:
+
+                    p1.valorInventario();
+                    p2.valorInventario();
+
+                    break;
+                case 4:
+
+                    p1.disponibilidad();
+                    p2.disponibilidad();
+
+                    break;
+            }
+        } while (opcion != 5);
     }
 }
